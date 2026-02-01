@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-primary-border: hsl(var(--primary-border));
+  --color-accent-border: hsl(var(--accent-border));
+  --color-card-border: hsl(var(--card-border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-primary-border: var(--primary-border);
+  --color-secondary-border: var(--secondary-border);
+  --color-muted-border: var(--muted-border);
+  --color-accent-border: var(--accent-border);
+  --color-destructive-border: var(--destructive-border);
+}
+
+:root {
+  --button-outline: rgba(255, 255, 255, 0.10);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+  --opaque-button-border-intensity: 10;
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+
+  /* Deep Dark Palette with Orange Accents */
+  --background: 240 10% 4%;
+  --foreground: 0 0% 98%;
+  --border: 240 5% 15%;
+
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 240 5% 15%;
+
+  --popover: 240 10% 6%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 240 5% 15%;
+
+  --primary: 24 95% 58%; /* Sharp Orange */
+  --primary-foreground: 0 0% 0%;
+
+  --secondary: 240 4% 12%;
+  --secondary-foreground: 0 0% 98%;
+
+  --muted: 240 4% 12%;
+  --muted-foreground: 240 5% 65%;
+
+  --accent: 54 90% 65%; /* Soft Light Yellow */
+  --accent-foreground: 0 0% 0%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 240 5% 15%;
+  --ring: 24 95% 58%;
+
+  --chart-1: 24 95% 58%;
+  --chart-2: 54 90% 65%;
+  --chart-3: 170 72% 52%;
+  --chart-4: 221 83% 62%;
+  --chart-5: 340 82% 64%;
+
+  --sidebar: 240 10% 6%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-border: 240 5% 15%;
+  --sidebar-primary: 24 95% 58%;
+  --sidebar-primary-foreground: 0 0% 0%;
+  --sidebar-accent: 240 4% 12%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-ring: 24 95% 58%;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --radius: 0.8rem;
+
+  --shadow-2xs: 0 1px 0 0 hsl(24 95% 58% / 0.00);
+  --shadow-xs: 0 1px 0 0 hsl(24 95% 58% / 0.02);
+  --shadow-sm: 0 1px 0 0 hsl(24 95% 58% / 0.03), 0 1px 2px -1px hsl(0 0% 0% / 0.08);
+  --shadow: 0 1px 0 0 hsl(24 95% 58% / 0.03), 0 8px 26px -18px hsl(0 0% 0% / 0.28);
+  --shadow-md: 0 1px 0 0 hsl(24 95% 58% / 0.04), 0 18px 50px -30px hsl(0 0% 0% / 0.33);
+  --shadow-lg: 0 1px 0 0 hsl(24 95% 58% / 0.05), 0 30px 72px -40px hsl(0 0% 0% / 0.38);
+  --shadow-xl: 0 1px 0 0 hsl(24 95% 58% / 0.06), 0 40px 92px -50px hsl(0 0% 0% / 0.40);
+  --shadow-2xl: 0 1px 0 0 hsl(24 95% 58% / 0.08);
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply antialiased;
+    font-feature-settings: "ss01" 1, "ss02" 1, "cv11" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground;
+    background-image:
+      radial-gradient(800px 600px at 10% -5%, hsl(24 95% 58% / 0.08), transparent 60%),
+      radial-gradient(800px 600px at 90% 0%, hsl(54 90% 65% / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .card-glow {
+    box-shadow:
+      0 1px 0 0 hsl(24 95% 58% / 0.05),
+      0 20px 65px -42px hsl(0 0% 0% / 0.5);
+  }
+
+  .ring-soft {
+    box-shadow:
+      0 0 0 1px hsl(var(--border)),
+      0 0 0 4px hsl(24 95% 58% / 0.15);
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border bg-secondary/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
